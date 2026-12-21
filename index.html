@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>C Programming Assignments</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://kit.fontawesome.com/e98ca68c2a.js" crossorigin="anonymous"></script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #edf2f8;
+    color: #1e293b;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+.container {
+    width: 95%;
+    max-width: 1450px;
+    margin: 25px auto;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+}
+.header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 35px 25px;
+    text-align: center;
+    border-bottom: 4px solid #38bdf8;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.header h4 {
+    font-size: 15px;
+    font-weight: 400;
+    color: #dbeafe;
+    letter-spacing: 0.5px;
+}
+.main {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+    padding: 25px;
+}
+.left-pane {
+    width: 250px;
+    min-width: 250px;
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 20px 15px;
+    align-self: flex-start;
+}
+
+.left-pane h3 {
+    font-size: 21px;
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #38bdf8;
+}
+.menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu li {
+    background: #eaf1fb;
+    color: #1e3a8a;
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: 0.3s ease;
+}
+
+.menu li:hover {
+    background: #dbeafe;
+    color: #075985;
+    border-left: 4px solid #0284c7;
+    transform: translateX(4px);
+}
+.menu li.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-left: 4px solid #38bdf8;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.15);
+}
+.right-pane {
+    flex: 1;
+    min-width: 0;
+}
+.heading {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+}
+
+.heading h2 {
+    font-size: 27px;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.heading p {
+    font-size: 15px;
+    color: #64748b;
+}
+.question {
+    background: #eff6ff;
+    border-left: 5px solid #0284c7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e3a8a;
+    line-height: 1.8;
+}
+.program-area {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.code-section,
+.result-section {
+    width: 100%;
+}
+.code-section h3,
+.result-section h3 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 4px solid #0284c7;
+}
+.code-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 300px;
+    max-height: 600px;
+    overflow: auto;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+}
+
+.code-box pre {
+    color: #93c5fd;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 4;
+}
+.result-box {
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 220px;
+    max-height: 450px;
+    overflow: auto;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.12);
+}
+
+.result-box pre {
+    color: #86efac;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+.code-box::-webkit-scrollbar,
+.result-box::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.code-box::-webkit-scrollbar-thumb,
+.result-box::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+.code-box::-webkit-scrollbar-track,
+.result-box::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+.footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 3px solid #38bdf8;
+}
+
+.footer p {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 21px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    background: #0284c7;
+    color: #ffffff;
+    transform: translateY(-4px);
+}
+/* ---------- MOBILE LAYOUT ---------- */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .header {
+        padding: 28px 15px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+        line-height: 1.4;
+    }
+
+    .header h4 {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .main {
+        flex-direction: column;
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .left-pane {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+    }
+
+    .left-pane h3 {
+        font-size: 19px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .menu li {
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+
+    .menu li:hover {
+        transform: translateY(-2px);
+    }
+
+    .right-pane {
+        width: 100%;
+    }
+
+    .heading {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .heading h2 {
+        font-size: 22px;
+    }
+
+    .heading p {
+        font-size: 13px;
+    }
+
+    .question {
+        font-size: 14px;
+        padding: 16px;
+    }
+
+    .program-area {
+        gap: 20px;
+    }
+
+    .code-section h3,
+    .result-section h3 {
+        font-size: 18px;
+    }
+
+    .code-box {
+        min-height: 250px;
+        max-height: 450px;
+        padding: 15px;
+    }
+
+    .result-box {
+        min-height: 180px;
+        max-height: 350px;
+        padding: 15px;
+    }
+
+    .code-box pre,
+    .result-box pre {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 15px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>C Programming Assignments</h1>
+            <h4>Riddhima Sharma | BCA First Semester | Dezyne École College</h4>
+        </div>
+
+        <!-- Main Section -->
+        <div class="main">
+
+            <!-- Left Menu -->
+            <div class="left-pane">
+
+                <h3>My Programs</h3>
+
+                <ul class="menu">
+                    <li onclick="loadFile(0)">Program 1</li>
+                    <li onclick="loadFile(1)">Program 2</li>
+                    <li onclick="loadFile(2)">Program 3</li>
+                    <li onclick="loadFile(3)">Program 4</li>
+                    <li onclick="loadFile(4)">Program 5</li>
+                    <li onclick="loadFile(5)">Program 6</li>
+                    <li onclick="loadFile(6)">Program 7</li>
+                    <li onclick="loadFile(7)">Program 8</li>
+                    <li onclick="loadFile(8)">Program 9</li>
+                    <li onclick="loadFile(9)">Program 10</li>
+                    <li onclick="loadFile(10)">Program 11</li>
+                    <li onclick="loadFile(11)">Program 12</li>
+                    <li onclick="loadFile(12)">Program 13</li>
+                    <li onclick="loadFile(13)">Program 14</li>
+                    <li onclick="loadFile(14)">Program 15</li>
+                    <li onclick="loadFile(15)">Program 16</li>
+                    <li onclick="loadFile(16)">Program 17</li>
+                    <li onclick="loadFile(17)">Program 18</li>
+                    <li onclick="loadFile(18)">Program 19</li>
+                    <li onclick="loadFile(19)">Program 20</li>
+                </ul>
+
+            </div>
+
+            <!-- Right Section -->
+            <div class="right-pane">
+
+                <div class="heading">
+                    <h2>My C Programs</h2>
+                    <p>Select a program to view its question and code.</p>
+                </div>
+
+                <!-- Question -->
+                <div class="question" id="question">
+                    Welcome to My C Programming Assignments!
+                </div>
+
+                <!-- Code and Output -->
+                <div class="program-area">
+
+                    <!-- Code Box -->
+                    <div class="code-section">
+
+                        <h3>Program Code</h3>
+
+                        <div class="code-box">
+                            <pre id="output">Your selected program code will appear here...</pre>
+                        </div>
+
+                    </div>
+
+                    <!-- Output Box -->
+                    <div class="result-section">
+
+                        <h3>Program Output</h3>
+
+                        <div class="result-box">
+                            <pre id="result">Select a program to view its sample output.</pre>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+
+            <p>Riddhima Sharma | 2026 | C Programming Project</p>
+
+            <div class="footer-links">
+
+                <a href="https://github.com/riddhimasharma1107-hash" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/in//" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // All 20 Programs Details
+
+        const programs = [
+
+            {
+                file: "Programs/Assignment 1.c",
+                question: "Write a program to calculate student marks, total marks, percentage and division.",
+                sample: `Enter student details --
+Enter student name -- Riddhima
+
+Enter Marks Details --
+C Programming -- 80
+Computer Fundamentals -- 75
+Operating System -- 85
+
+Student Details are --
+
+Student Name -- Riddhima
+Total Marks -- 240 / 300
+Percentage -- 80.00 %
+Division -- First division
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-2.c",
+                question: "Write a program to check whether a number is a one-digit, two-digit or three-digit number.",
+                sample: `Enter a number -- 25
+
+Number 25 is two digit number.
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-3.c",
+                question: "Write a menu-driven program to calculate the discount and net price of a television.",
+                sample: `Television Price Calculator...
+
+1. Color Television
+2. Black & White Television
+3. Exit
+
+Color Television...
+
+1. 24" Television
+2. 32" Television
+
+Enter Television Amount -- 20000
+
+Television Price -- 20000.00
+Discount Amount -- 2000.00
+Television Net Amount -- 18000.00
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-4.c",
+                question: "Write a program to check whether a number is a palindrome or not.",
+                sample: `Palindrome Number Checker --
+
+Enter a Number -- 121
+
+Number 121 is a palindrome Number.
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-5.c",
+                question: "Write a program to check whether a number is prime or not.",
+                sample: `Enter a Number - 7
+
+Number 7 is Prime Number.
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-6.c",
+                question: "Write a program to display all Armstrong numbers within a given limit.",
+                sample: `Enter a Limit -- 500
+
+All Armstrong Between Limit are --
+
+1 153 370 371 407
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-7.c",
+                question: "Write a program to print a diamond pattern using the character X.",
+                sample: `Enter a Limit -- 3
+
+Diamond Pattern --
+    X
+   X X
+  X X X
+ X X X X
+  X X X
+   X X
+    X
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-8.c",
+                question: "Write a program to convert a decimal number into binary.",
+                sample: `Enter a number for find binary -- 10
+
+Value of N is -- 10
+
+Binary of 10 is -- 1010
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignment-9.c",
+                question: "Write a program to find the first and second maximum elements in an array.",
+                sample: `Array Element are --
+
+44 55 33 22 45 8 2 23 1 4
+
+First and Second Max Element are --
+
+First Max -- 55
+
+Second Max -- 45
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "Programs/Assignmnet-10.c",
+                question: "Write a menu-driven program to perform Linear Search and Binary Search on an array.",
+                sample: `Searching Module ...
+
+1. Linear Search
+2. Binary Search
+3. Exit
+
+Select an option to continue.
+
+(Sample Output Preview)
+
+Note: The original Binary Search function is incomplete.`
+            },
+
+            {
+                file: "programs/Assignment 11(Q.38)/aasignmnet 11.c",
+                question: "Write a program to insert a new element at a specified position in an array.",
+                sample: `Array Element are --
+
+1 2 3 4 5 6 7 8 9 10
+
+Enter NEW Element data-- 99
+
+Enter position for insert new element-- 3
+
+After insert new element, Array Elements--
+
+1 2 3 99 4 5 6 7 8 9 10
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignmnet 12(Q.41)/sorting.c",
+                question: "Write a menu-driven program to sort array elements using Selection Sort and Bubble Sort.",
+                sample: `1. Selection Sort
+2. Bubble Sort
+3. Exit
+
+Enter 10 elements:
+
+45 12 34 8 23 56 10 5 90 1
+
+Sorted Array:
+
+1 5 8 10 12 23 34 45 56 90
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignment 13Q.42)/Assignment 13(Q.42).c",
+                question: "Write a program to display unique and prime elements of an array.",
+                sample: `Enter unique array elements --
+
+1 2 3 4 5 6 7 8 9 10
+
+Unique array elements are --
+
+1 2 3 4 5 6 7 8 9 10
+
+Prime array elements are --
+
+2 3 5 7
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assinment 14(Q.43)/assignment (Q.43).c",
+                question: "Write a program to display all consecutive digit substrings of a given number.",
+                sample: `Enter a number--- 123
+
+Series of number is --
+
+1 12 123 2 23 3
+
+(Sample Output Preview)
+
+Note: The original C file needs correction before execution.`
+            },
+
+            {
+                file: "programs/Assignment15(Q.51)/Untitled1.c",
+                question: "Write a program to multiply two matrices.",
+                sample: `First Matrix:
+
+1 2
+3 4
+
+Second Matrix:
+
+5 6
+7 8
+
+After Multiplication--
+
+19 22
+43 50
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignmnet 16(Q.47)/Untitled1.c",
+                question: "Write a program to calculate the sum of each row of a matrix.",
+                sample: `Matrix:
+
+1 2 3
+4 5 6
+7 8 9
+
+Matrix with sum of rows Elements:
+
+1 2 3 = 6
+4 5 6 = 15
+7 8 9 = 24
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignmnet 17(Q.48)/Untitled1.c",
+                question: "Write a program to calculate the sum of each column of a matrix.",
+                sample: `Matrix:
+
+1 2 3
+4 5 6
+7 8 9
+
+Column Sums:
+
+12 15 18
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignment 18(Q.54)/Untitled1.c",
+                question: "Write a program to display all possible substrings of a given string.",
+                sample: `Enter a string -- ABC
+
+Series of string is --
+
+A AB ABC B BC C
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignment 19 (Q.61)/Untitled1.c",
+                question: "Write a program to print the reverse of cubes of natural numbers.",
+                sample: `Enter a Limit--- 5
+
+Series is ---
+
+1 8 72 46 521
+
+(Sample Output Preview)`
+            },
+
+            {
+                file: "programs/Assignmnet 20(Q.62)/Untitled1.c",
+                question: "Write a program to print the Fibonacci series up to the entered limit.",
+                sample: `Enter a limit--- 7
+
+Fibonacci series are --
+
+0 1 1 2 3 5 8 13
+
+(Sample Output Preview)`
+            }
+
+        ];
+
+
+        // Load Selected Program
+
+        function loadFile(index) {
+
+            const question = document.getElementById("question");
+            const output = document.getElementById("output");
+            const result = document.getElementById("result");
+
+            const selectedProgram = programs[index];
+
+            if (!selectedProgram) {
+                return;
+            }
+
+            // Display Correct Question
+            question.textContent = selectedProgram.question;
+
+            // Display Sample Output
+            result.textContent = selectedProgram.sample;
