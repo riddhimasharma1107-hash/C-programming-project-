@@ -797,21 +797,13 @@ Fibonacci series are --
 
 
         // Load Selected Program
+const response = await fetch(`Programs/${encodeURIComponent(program.file)}`);
 
-        function loadFile(index) {
+if (!response.ok) {
+    throw new Error("Source file not found.");
+}
 
-            const question = document.getElementById("question");
-            const output = document.getElementById("output");
-            const result = document.getElementById("result");
+const source = await response.text();
 
-            const selectedProgram = programs[index];
-
-            if (!selectedProgram) {
-                return;
-            }
-
-            // Display Correct Question
-            question.textContent = selectedProgram.question;
-
-            // Display Sample Output
-            result.textContent = selectedProgram.sample;
+codeOutput.textContent = source;
+        
